@@ -923,6 +923,28 @@ h1, h2, h3, h4 {
   color: var(--brand);
 }
 
+.footer-business-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.footer-business-line a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-business-line a:hover {
+  color: var(--brand);
+}
+
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
@@ -1283,6 +1305,45 @@ h1, h2, h3, h4 {
   color: var(--ink);
 }
 
+.direct-contact-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+  margin-top: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.direct-contact-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+
+.direct-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.direct-contact-list strong {
+  color: var(--ink);
+}
+
+.direct-contact-list a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.direct-contact-list a:hover {
+  text-decoration: underline;
+}
+
 .direct-offer-card {
   background: #ffffff;
   border: 1px solid var(--border);
@@ -1326,6 +1387,16 @@ h1, h2, h3, h4 {
 .legal-box li {
   color: var(--ink-muted);
   font-size: 0.95rem;
+}
+
+.legal-box a {
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.legal-box a:hover {
+  text-decoration: underline;
 }
 
 /* ========================================================================= */
