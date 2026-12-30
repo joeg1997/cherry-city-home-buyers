@@ -81,40 +81,8 @@ document.addEventListener("DOMContentLoaded", () => {
     gclid: urlParams.get("gclid") || ""
   };
 
-  // Optional session override for testing live Cloudflare Quick Tunnels (?crm_webhook=https://...)
-  const queryWebhook = (urlParams.get("crm_webhook") || "").trim();
-  const isValidWebhook = (u) =>
-    /^https:\/\/.+/i.test(u) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(u);
-  if (isValidWebhook(queryWebhook)) {
-    try {
-      sessionStorage.setItem("cchb_crm_webhook", queryWebhook);
-    } catch (_) {}
-  }
-  let storedWebhook = "";
-  try {
-    storedWebhook = (sessionStorage.getItem("cchb_crm_webhook") || "").trim();
-  } catch (_) {}
-  const activeWebhookUrl = isValidWebhook(queryWebhook)
-    ? queryWebhook
-    : isValidWebhook(storedWebhook)
-      ? storedWebhook
-      : SITE_CONFIG.customWebhookUrl;
-
-  const queryGoogleScript = (urlParams.get("google_script") || "").trim();
-  if (/^https:\/\/script\.google\.com\/macros\/s\/.+/i.test(queryGoogleScript)) {
-    try {
-      sessionStorage.setItem("cchb_google_script", queryGoogleScript);
-    } catch (_) {}
-  }
-  let storedGoogleScript = "";
-  try {
-    storedGoogleScript = (sessionStorage.getItem("cchb_google_script") || "").trim();
-  } catch (_) {}
-  const activeGoogleScriptUrl = /^https:\/\/script\.google\.com\/macros\/s\/.+/i.test(queryGoogleScript)
-    ? queryGoogleScript
-    : /^https:\/\/script\.google\.com\/macros\/s\/.+/i.test(storedGoogleScript)
-      ? storedGoogleScript
-      : SITE_CONFIG.googleScriptUrl;
+  // Always send submissions to the hard-coded Google Apps Script endpoint
+  const activeGoogleScriptUrl = SITE_CONFIG.googleScriptUrl;
 
   const addressGeoCache = new Map();
 
@@ -262,22 +230,6 @@ document.addEventListener("DOMContentLoaded", () => {
             throw new Error(body?.error || "Google Script did not return JSON confirmation");
           }
           return body;
-        })
-      );
-    }
-
-    if (activeWebhookUrl) {
-      const whHeaders = { "Content-Type": "application/json", Accept: "application/json" };
-      const tokenVal = (urlParams.get("crm_token") || SITE_CONFIG.webhookToken || "").trim();
-      if (tokenVal) whHeaders["X-Webhook-Token"] = tokenVal;
-      requests.push(
-        fetch(activeWebhookUrl, {
-          method: "POST",
-          headers: whHeaders,
-          body: JSON.stringify(fullPayload)
-        }).then((res) => {
-          if (!res.ok) throw new Error(`CRM webhook returned HTTP ${res.status}`);
-          return res.json().catch(() => ({}));
         })
       );
     }
